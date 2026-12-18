@@ -8,7 +8,6 @@
    :entry "main.janet"
    :languages ["php"]
    :extensions {"php" ["php" "phtml"]}
-   :lsp {"php" {:markers ["composer.json"] :single-file true :args ["--stdio"]}}
    :toolchain {:id "php.composer"
                :language "php"
                :detect ["composer.json"]

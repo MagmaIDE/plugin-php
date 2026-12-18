@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "php" "treesitter")
-(semantic/register-provider "php" "lsp")
-
 # ── Fallback highlighting ────────────────────────────────────────────────────
 
 (syntax/define-rules "php"
@@ -33,8 +31,6 @@
             (option/set-local "indent-width" width))})
 
 # ── Formatting ───────────────────────────────────────────────────────────────
-
-(formatter/register "php" {:command "php-cs-fixer" :args @["fix" "--using-cache=no" "-"]})
 
 # ── Test detection (PHPUnit) & run-gutter ────────────────────────────────────
 
@@ -91,3 +87,5 @@
 (keymap/set "g i" "lsp-implementation" :php-mode)
 (keymap/set "space c t" "php-run-test-at-cursor" :php-mode)
 (keymap/set "space c r" "php-run-current-file" :php-mode)
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))
